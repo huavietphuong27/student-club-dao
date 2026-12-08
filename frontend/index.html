@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10233e" />
+    <meta name="description" content="Propose and vote on student club spending on Ganache." />
+    <title>Campus DAO — Student Club Governance</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Campus DAO home">
+          <span class="brand-mark">C</span>
+          <span>Campus<span class="brand-light">DAO</span></span>
+        </a>
+        <div class="top-actions">
+          <span id="network-pill" class="network-pill"><span class="status-dot"></span> Ganache Local</span>
+          <button id="connect-wallet" class="button button-dark">Connect MetaMask</button>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">STUDENT CLUB GOVERNANCE</p>
+            <h1>Student club funds,<br /><em>decided together.</em></h1>
+            <p class="hero-text">Propose spending, vote with SCG, and follow the results on Ganache.</p>
+            <div class="hero-meta"><span class="status-dot"></span><span id="connection-status">Wallet disconnected</span></div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-top"><span class="mini-label">GOVERNANCE TOKEN</span><span class="token-icon">S</span></div>
+            <div class="token-name">Student Club Governance</div>
+            <div class="token-symbol">SCG <span>•</span> ERC-20</div>
+            <div class="hero-divider"></div>
+            <div class="hero-card-foot"><span>Total supply</span><strong id="total-supply">— SCG</strong></div>
+          </div>
+        </section>
+
+        <div id="notice" class="notice" role="status" aria-live="polite">Loading data from Ganache.</div>
+
+        <section class="stats-grid" aria-label="DAO statistics">
+          <article class="stat-card"><span class="stat-label">Your balance</span><strong id="user-balance">—</strong><span class="stat-note">SCG voting power</span></article>
+          <article class="stat-card"><span class="stat-label">DAO token treasury</span><strong id="treasury-token">—</strong><span class="stat-note">SCG available to spend</span></article>
+          <article class="stat-card"><span class="stat-label">DAO ETH treasury</span><strong id="treasury-eth">—</strong><span class="stat-note">ETH on Ganache</span></article>
+          <article class="stat-card"><span class="stat-label">Voting rules</span><strong id="voting-rules">—</strong><span class="stat-note" id="voting-period">Loading voting period</span></article>
+        </section>
+
+        <section class="content-grid">
+          <div class="main-column">
+            <div class="section-heading">
+              <div><p class="eyebrow">DAO GOVERNANCE</p><h2>Proposals</h2></div>
+              <button id="refresh" class="button button-outline" disabled>↻ &nbsp;Refresh</button>
+            </div>
+
+            <section id="proposal-list" class="proposal-list" aria-live="polite">
+              <div class="empty-state"><span class="empty-icon">◇</span><h3>Proposals not loaded</h3><p>Start Ganache to view proposals and treasury balances.</p></div>
+            </section>
+
+            <section class="activity-panel">
+              <div class="section-heading compact"><div><p class="eyebrow">ON-CHAIN LOG</p><h2>Recent activity</h2></div><span class="live-label"><span class="status-dot"></span> LIVE</span></div>
+              <ol id="activity-list" class="activity-list"><li class="activity-empty">New transactions and contract events appear here.</li></ol>
+            </section>
+          </div>
+
+          <aside class="side-column">
+            <section class="form-card">
+              <p class="eyebrow">NEW PROPOSAL</p>
+              <h2>Create proposal</h2>
+              <p class="form-intro">You need SCG to propose a payment. An approved proposal can be executed after the voting period.</p>
+              <form id="proposal-form">
+                <label for="description">Proposal description</label>
+                <textarea id="description" rows="3" maxlength="180" placeholder="Example: Allocate 50 SCG to a workshop" required></textarea>
+
+                <label for="action-type">Payment asset</label>
+                <select id="action-type"><option value="scg">Transfer SCG</option><option value="eth">Transfer ETH</option></select>
+
+                <label for="recipient">Recipient address</label>
+                <input id="recipient" type="text" placeholder="0x..." autocomplete="off" required />
+
+                <label for="amount" id="amount-label">SCG amount</label>
+                <input id="amount" type="number" min="0.000000000000000001" step="any" placeholder="50" required />
+                <p id="action-help" class="field-help">The treasury must hold enough SCG to cover the payment.</p>
+
+                <button id="submit-proposal" class="button button-primary button-wide" type="submit" disabled>Create proposal</button>
+              </form>
+            </section>
+
+            <section class="how-card">
+              <p class="eyebrow">VOTING FLOW</p>
+              <ol class="flow-list">
+                <li><span>01</span><div><strong>Create proposal</strong><small>SCG holders submit a spending proposal.</small></div></li>
+                <li><span>02</span><div><strong>Vote</strong><small>Voting power comes from the previous block’s token balances.</small></div></li>
+                <li><span>03</span><div><strong>Execute</strong><small>Anyone can execute an approved proposal after voting ends.</small></div></li>
+              </ol>
+              <p class="local-note">◇ &nbsp;Ganache test network. All assets are simulated.</p>
+            </section>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="footer"><span>CampusDAO</span><span>Local classroom demo · Solidity 0.8.x · Ganache</span></footer>
+    </div>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

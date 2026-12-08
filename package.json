@@ -1,0 +1,35 @@
+{
+  "name": "student-club-dao",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:ganache": "hardhat run scripts/deploy.js --network ganache",
+    "demo:ganache": "hardhat run scripts/live-demo.js --network ganache",
+    "verify:ganache": "hardhat run scripts/verify-ganache.js --network ganache",
+    "gas:report": "hardhat run scripts/gas-report.js",
+    "dev": "vite --config frontend/vite.config.js",
+    "build:web": "vite build --config frontend/vite.config.js"
+  },
+  "dependencies": {
+    "ethers": "^6.14.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.1.0",
+    "@nomicfoundation/hardhat-ethers": "^3.1.3",
+    "chai": "^4.5.0",
+    "hardhat": "2.30.0",
+    "solc": "0.8.34",
+    "vite": "^6.4.0"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "secp256k1@4.0.5": true,
+    "keccak@3.0.4": true
+  },
+  "overrides": {
+    "tmp": "0.2.7",
+    "serialize-javascript": "7.1.4"
+  }
+}

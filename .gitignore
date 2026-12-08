@@ -1,0 +1,16 @@
+/node_modules/
+/cache/
+/hardhat-artifacts/
+/artifacts/
+/dist/
+/.hardhat-state/
+/.deps/
+/.env
+/.env.*
+/deployments/
+/frontend/public/deployment.json
+/reports/
+*.zip
+*.ppt
+*.pptx
+*.docx
